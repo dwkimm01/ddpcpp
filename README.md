@@ -14,6 +14,13 @@ ddpcpp_client host [port] [num_pixels]
 Uses BOOST for sending packets and the core enums and structs use BOOST for endian conversion but that
 could be easily changed.
 
+## Building
+```shell
+conan install . --output-folder=build -c tools.build:jobs=1 --build=missing
+cmake -S . -B ./build
+cmake --build ./build
+```
+
 # TODO
 - [ ] Server implementation for receiving and parsing DDP packets
 - [ ] Time spec
